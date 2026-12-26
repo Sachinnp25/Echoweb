@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -24,3 +25,7 @@ dist-ssr
 *.sw?
 
 .vercel
+=======
+.vercel
+.env*
+>>>>>>> c062b93d6efa011ffa71f4aec9a58ab4054e0101

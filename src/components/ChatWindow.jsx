@@ -277,6 +277,9 @@ return;
 
 }
 
+// Keep the newest outgoing message visible at the bottom.
+shouldStickToBottomRef.current=true;
+
 const newMessageRef=
 push(messagesRef);
 
@@ -454,9 +457,12 @@ style={{
 flex:1,
 padding:"20px 24px",
 overflowY:"auto",
+minHeight:0,
 display: "flex",
 flexDirection: "column",
-gap: "2px"
+alignItems:"stretch",
+gap: "2px",
+overscrollBehavior:"contain"
 }}
 >
 
@@ -490,6 +496,10 @@ msg
 
 style={{
 display:"flex",
+width:"100%",
+flex:"0 0 auto",
+minWidth:0,
+boxSizing:"border-box",
 justifyContent:
 msg.senderId===senderUid
 ?"flex-end"
@@ -514,6 +524,9 @@ msg.senderId===senderUid
 :"16px 16px 16px 4px",
 color: "#F0F6FC",
 maxWidth:"65%",
+flexShrink:0,
+minWidth:0,
+boxSizing:"border-box",
 boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
 }}
 >
